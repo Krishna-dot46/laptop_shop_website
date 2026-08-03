@@ -1,0 +1,479 @@
+// Modern_Homepage_HTML_CSS_JS/gallery.js
+// Sticky Header
+
+const header=document.querySelector(".topbar");
+
+window.addEventListener("scroll",()=>{
+
+header.classList.toggle("scrolled",window.scrollY>40);
+
+});
+
+// Mobile Menu
+
+const toggle=document.querySelector(".nav-toggle");
+
+const menu=document.querySelector(".menu");
+
+toggle.addEventListener("click",()=>{
+
+menu.classList.toggle("open");
+
+toggle.textContent=menu.classList.contains("open")?"✕":"☰";
+
+});
+
+// Footer Year
+
+document.getElementById("year").textContent=new Date().getFullYear();
+
+// Modern_Homepage_HTML_CSS_JS/contact.js
+// ==============================
+// Sticky Header
+// ==============================
+
+const header = document.querySelector(".topbar");
+
+window.addEventListener("scroll", () => {
+    header.classList.toggle("scrolled", window.scrollY > 40);
+});
+
+// ==============================
+// Mobile Menu
+// ==============================
+
+const toggle = document.querySelector(".nav-toggle");
+const menu = document.querySelector(".menu");
+
+if (toggle && menu) {
+
+    toggle.addEventListener("click", () => {
+
+        menu.classList.toggle("open");
+
+        toggle.textContent = menu.classList.contains("open") ? "✕" : "☰";
+
+    });
+
+    document.querySelectorAll(".menu a").forEach(link => {
+
+        link.addEventListener("click", () => {
+
+            menu.classList.remove("open");
+
+            toggle.textContent = "☰";
+
+        });
+
+    });
+
+}
+
+// ==============================
+// Footer Year
+// ==============================
+
+const year = document.getElementById("year");
+
+if (year) {
+    year.textContent = new Date().getFullYear();
+}
+// ==============================
+// WhatsApp Booking Form
+// ==============================
+
+const bookingForm = document.getElementById("bookingForm");
+
+if (bookingForm) {
+
+    bookingForm.addEventListener("submit", function (e) {
+
+        e.preventDefault();
+
+        // Get form values
+        const name = document.getElementById("name").value.trim();
+        const phone = document.getElementById("phone").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const service = document.getElementById("service").value;
+        const message = document.getElementById("message").value.trim();
+
+        // Validation
+        if (!name || !phone || !service) {
+            alert("Please fill all required fields.");
+            return;
+        }
+
+        // Your WhatsApp Number (with country code, no + sign)
+        const whatsappNumber = "919309248726";
+
+        // WhatsApp Message
+        const whatsappMessage =
+`📌 *New Service Booking*
+
+👤 *Customer Name:* ${name}
+
+📞 *Phone:* ${phone}
+
+📧 *Email:* ${email || "Not Provided"}
+
+💻 *Service Required:* ${service}
+
+📝 *Problem Description:*
+${message || "Not Provided"}
+
+━━━━━━━━━━━━━━━━━━━━━━
+Sent from *Tech Life Website*`;
+
+        // Redirect to WhatsApp
+        const whatsappURL =
+            `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`;
+
+        window.location.href = whatsappURL;
+
+        // Reset form after redirect
+        bookingForm.reset();
+
+    });
+
+}
+
+// Modern_Homepage_HTML_CSS_JS/script.js
+// ===============================
+// NAVBAR
+// ===============================
+
+const header = document.querySelector(".topbar");
+const toggle = document.querySelector(".nav-toggle");
+const menu = document.querySelector(".menu");
+const navLinks = document.querySelectorAll(".menu a");
+
+window.addEventListener("scroll", () => {
+    if (window.scrollY > 40) {
+        header.classList.add("scrolled");
+    } else {
+        header.classList.remove("scrolled");
+    }
+});
+
+// ===============================
+// MOBILE MENU
+// ===============================
+
+if (toggle) {
+    toggle.addEventListener("click", () => {
+        menu.classList.toggle("open");
+    });
+}
+
+navLinks.forEach(link => {
+    link.addEventListener("click", () => {
+        menu.classList.remove("open");
+    });
+});
+
+// ===============================
+// CURRENT YEAR
+// ===============================
+
+const year = document.getElementById("year");
+
+if (year) {
+    year.textContent = new Date().getFullYear();
+}
+
+// ===============================
+// SCROLL ANIMATION
+// ===============================
+
+const revealElements = document.querySelectorAll(
+    ".service-card, .metric-card, .feature-card, .showcase-card"
+);
+
+const revealObserver = new IntersectionObserver((entries) => {
+
+    entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+
+            entry.target.classList.add("show");
+
+            revealObserver.unobserve(entry.target);
+
+        }
+
+    });
+
+}, {
+    threshold: 0.15
+});
+
+revealElements.forEach(el => revealObserver.observe(el));
+
+// ===============================
+// BUTTON RIPPLE EFFECT
+// ===============================
+
+const buttons = document.querySelectorAll(".hero-btn, .service-btn");
+
+buttons.forEach(button => {
+
+    button.addEventListener("mouseenter", () => {
+
+        button.style.transform = "translateY(-4px)";
+
+    });
+
+    button.addEventListener("mouseleave", () => {
+
+        button.style.transform = "";
+
+    });
+
+});
+
+// ===============================
+// PARALLAX HERO
+// ===============================
+
+const hero = document.querySelector(".hero");
+
+window.addEventListener("scroll", () => {
+
+    if (!hero) return;
+
+    hero.style.backgroundPositionY = window.scrollY * 0.3 + "px";
+
+});
+
+// ===============================
+// ACTIVE NAV LINK
+// ===============================
+
+const sections = document.querySelectorAll("section[id]");
+
+window.addEventListener("scroll", () => {
+
+    let current = "";
+
+    sections.forEach(section => {
+
+        const top = section.offsetTop - 120;
+
+        const height = section.offsetHeight;
+
+        if (pageYOffset >= top) {
+
+            current = section.getAttribute("id");
+
+        }
+
+    });
+
+    navLinks.forEach(link => {
+
+        link.classList.remove("active");
+
+        if (link.getAttribute("href") === "#" + current) {
+
+            link.classList.add("active");
+
+        }
+
+    });
+
+});
+
+// Footer buttons animation
+
+const footerButtons = document.querySelectorAll(".footer-btn");
+
+footerButtons.forEach(button => {
+
+button.addEventListener("mouseenter", () => {
+
+button.style.transform = "translateY(-6px) scale(1.03)";
+
+});
+
+button.addEventListener("mouseleave", () => {
+
+button.style.transform = "translateY(0) scale(1)";
+
+});
+
+});
+
+// Modern_Homepage_HTML_CSS_JS/services.js
+// =======================
+// Sticky Header
+// =======================
+
+const header = document.querySelector(".topbar");
+
+window.addEventListener("scroll", () => {
+
+    if (window.scrollY > 50) {
+
+        header.classList.add("scrolled");
+
+    } else {
+
+        header.classList.remove("scrolled");
+
+    }
+
+});
+
+// =======================
+// Mobile Menu
+// =======================
+
+const navToggle = document.querySelector(".nav-toggle");
+const menu = document.querySelector(".menu");
+
+navToggle.addEventListener("click", () => {
+
+    menu.classList.toggle("open");
+
+    navToggle.textContent = menu.classList.contains("open")
+        ? "✕"
+        : "☰";
+
+});
+
+// Close menu after clicking a link
+
+document.querySelectorAll(".menu a").forEach(link => {
+
+    link.addEventListener("click", () => {
+
+        menu.classList.remove("open");
+
+        navToggle.textContent = "☰";
+
+    });
+
+});
+
+// ===============================
+// Sticky Header
+// ===============================
+
+const header = document.querySelector(".topbar");
+
+window.addEventListener("scroll", () => {
+    header.classList.toggle("scrolled", window.scrollY > 50);
+});
+
+
+// ===============================
+// Mobile Navigation
+// ===============================
+
+const navToggle = document.querySelector(".nav-toggle");
+const menu = document.querySelector(".menu");
+
+navToggle.addEventListener("click", () => {
+
+    menu.classList.toggle("open");
+
+    navToggle.innerHTML = menu.classList.contains("open")
+        ? "✕"
+        : "☰";
+
+});
+
+
+// Close Menu When Clicking Links
+
+document.querySelectorAll(".menu a").forEach(link => {
+
+    link.addEventListener("click", () => {
+
+        menu.classList.remove("open");
+        navToggle.innerHTML = "☰";
+
+    });
+
+});
+
+
+// Close Menu Outside Click
+
+document.addEventListener("click", (e) => {
+
+    if (
+        !menu.contains(e.target) &&
+        !navToggle.contains(e.target)
+    ) {
+
+        menu.classList.remove("open");
+        navToggle.innerHTML = "☰";
+
+    }
+
+});
+
+
+// ===============================
+// Active Menu on Scroll
+// ===============================
+
+const sections = document.querySelectorAll("section");
+const navLinks = document.querySelectorAll(".menu a");
+
+window.addEventListener("scroll", () => {
+
+    let current = "";
+
+    sections.forEach(section => {
+
+        const top = section.offsetTop - 140;
+        const height = section.offsetHeight;
+
+        if (scrollY >= top) {
+            current = section.getAttribute("id");
+        }
+
+    });
+
+    navLinks.forEach(link => {
+
+        link.classList.remove("active");
+
+        if (link.getAttribute("href") === "#" + current) {
+            link.classList.add("active");
+        }
+
+    });
+
+});
+
+
+// ===============================
+// Scroll Reveal Animation
+// ===============================
+
+const observer = new IntersectionObserver((entries) => {
+
+    entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+
+            entry.target.classList.add("show");
+
+        }
+
+    });
+
+}, {
+    threshold: 0.15
+});
+
+document.querySelectorAll(".service-card, .feature-card, .step").forEach(card => {
+
+    card.classList.add("hidden");
+
+    observer.observe(card);
+
+});
